@@ -1,0 +1,1 @@
+{"name": "Mon Espace Liberté", "short_name": "Espace Liberté", "display": "standalone", "background_color": "#2C1B14", "theme_color": "#2C1B14", "start_url": "./", "scope": "./", "icons": [{"src": "espace-icon-180.png", "sizes": "180x180", "type": "image/png"}, {"src": "espace-icon-512.png", "sizes": "512x512", "type": "image/png"}]}
