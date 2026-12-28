@@ -1,0 +1,562 @@
+<!doctype html><html lang="fr"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Mon Espace Liberté</title>
+<meta name="theme-color" content="#2C1B14">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Espace Liberté">
+<link rel="apple-touch-icon" href="espace-icon-180.png"><link rel="icon" href="espace-icon-180.png"><link rel="manifest" href="manifest-espace.json">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cardo:ital,wght@0,400;0,700;1,400&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: une amie premium qui te tient la main, calme et chaleureuse
+   IDEA: un carnet de défi en cuir marron, avec un marque-page léopard
+   PICTURE: l'anneau de progression du défi, gros, sur l'accueil
+   COLOUR+TYPE: marron profond, beige, léopard en accent ; Cardo + Montserrat
+   LAYOUT: appli mobile, onglets en bas, une carte à la fois */
+:root{color-scheme:light;--d:#2C1B14;--d2:#3D271D;--b:#EFE5DA;--b2:#F7F1EA;--ink:#3B2418;--t:#9A7660;--gold:#C9A27A;--line:rgba(92,58,38,.16);--leo:url(leo.jpg)}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--b);color:var(--ink);font:16px/1.5 Montserrat,system-ui,sans-serif;overflow-x:clip}
+.serif{font-family:Cardo,Georgia,serif}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
+input,textarea{font:16px Montserrat,system-ui,sans-serif;color:var(--ink)}
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@keyframes rise{from{opacity:0;transform:translateY(14px) scale(.98)}to{opacity:1;transform:none}}
+.view.on>*,.sheet.on #sheetB>*,.view.on .days>*{animation:rise .5s cubic-bezier(.2,.8,.2,1) both}
+.view.on>*:nth-child(2),.sheet.on #sheetB>*:nth-child(2),.days>*:nth-child(2){animation-delay:.06s}
+.view.on>*:nth-child(3),.sheet.on #sheetB>*:nth-child(3),.days>*:nth-child(3){animation-delay:.12s}
+.view.on>*:nth-child(4),.sheet.on #sheetB>*:nth-child(4),.days>*:nth-child(4){animation-delay:.18s}
+.view.on>*:nth-child(5),.sheet.on #sheetB>*:nth-child(5),.days>*:nth-child(5){animation-delay:.24s}
+.view.on>*:nth-child(n+6),.sheet.on #sheetB>*:nth-child(n+6),.days>*:nth-child(n+6){animation-delay:.3s}
+button{transition:transform .15s ease,background .2s ease}
+button:active{transform:scale(.96)}
+@keyframes glow{0%{box-shadow:0 0 0 0 rgba(201,162,122,.6)}70%{box-shadow:0 0 0 14px rgba(201,162,122,0)}100%{box-shadow:0 0 0 0 rgba(201,162,122,0)}}
+.today .btn{background:linear-gradient(135deg,#2C1B14,#6A4530);animation:glow 2.2s ease-out infinite}
+.day.cur .num{animation:glow 2.2s ease-out infinite}
+@keyframes pop{0%{transform:scale(.6)}60%{transform:scale(1.2)}100%{transform:scale(1)}}
+.chk.ok .box{animation:pop .32s ease}
+@keyframes slide{to{background-position:160px 100%}}
+.top h1 em{animation:slide 7s linear infinite}
+@keyframes wave{0%,100%{transform:rotate(0)}25%{transform:rotate(-12deg)}75%{transform:rotate(12deg)}}
+.tab.on svg{animation:pop .35s ease}
+.gain{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--t);margin:-2px 0 10px 40px}
+.gain input{width:92px;padding:8px 10px}
+.bar2{height:12px;border-radius:9px;background:#E6D8C9;margin-top:12px;overflow:hidden}
+.bar2 span{display:block;height:100%;background:var(--leo) center/80px;border-radius:9px;transition:width .7s cubic-bezier(.2,.8,.2,1)}
+.moods{display:flex;gap:10px}
+.mood{flex:1;font-size:30px;min-height:58px;border-radius:16px;background:#E6D8C9;transition:transform .2s ease,background .2s ease}
+.mood.on{background:var(--d);transform:scale(1.08)}
+.row2 .btn.ghost{flex:1;min-height:44px}
+.grid3 label{display:flex;flex-direction:column;justify-content:flex-end}
+.bud{display:grid;gap:10px}
+.bud label{display:grid;grid-template-columns:1fr 130px;gap:12px;align-items:center;font-size:14px;font-weight:600;color:var(--t)}
+.bud input{width:100%;text-align:right}
+.dark .bud label{color:#CDB9A6}
+#mMsg:empty{display:none}
+.idea{display:flex;gap:10px;align-items:center;width:100%;text-align:left;padding:11px 12px;border-radius:14px;background:#fff;border:1px solid var(--line);margin-bottom:8px;font-size:14.5px;line-height:1.35}
+.idea i{font-style:normal;flex:none;width:24px;height:24px;border-radius:50%;border:2px solid var(--gold);display:grid;place-content:center;font-size:12px;font-weight:700}
+.idea.on{background:var(--d);color:#F3E9DD;border-color:var(--d)}
+.idea.on i{background:var(--gold);border-color:var(--gold);color:var(--d);animation:pop .3s ease}
+.acc summary .star{margin-left:8px;vertical-align:middle}
+
+
+.app{max-width:560px;margin:0 auto;min-height:100vh;padding-bottom:calc(92px + env(safe-area-inset-bottom))}
+.top{background:var(--d);color:#F3E9DD;padding:calc(18px + env(safe-area-inset-top)) 22px 26px;border-bottom:5px solid;border-image:var(--leo) 30 / 5px round}
+.top .hi{font-size:13px;letter-spacing:.18em;text-transform:uppercase;color:#CDB9A6;font-weight:600}
+.top h1{font-family:Cardo,serif;font-weight:400;font-size:34px;line-height:1.1;margin:6px 0 0}
+.top h1 em{font-style:italic;background:var(--leo) 0 100%/160px 4px repeat-x;padding-bottom:4px}
+.view{display:none;padding:20px 18px}.view.on{display:block;animation:in .25s ease}
+@keyframes in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.card{background:var(--b2);border-radius:22px;padding:20px;margin-bottom:14px;box-shadow:0 8px 24px rgba(44,27,20,.08)}
+.card.dark{background:var(--d);color:#F3E9DD}
+.eb{font-size:11.5px;letter-spacing:.2em;text-transform:uppercase;font-weight:600;color:var(--t);margin-bottom:8px}
+.dark .eb{color:#CDB9A6}
+h2{font-family:Cardo,serif;font-weight:400;font-size:28px;line-height:1.15;margin:0 0 8px}
+h3{font-family:Cardo,serif;font-weight:700;font-size:20px;margin:0 0 6px}
+p{margin:0 0 10px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border-radius:99px;background:var(--d);color:#F3E9DD;font-weight:600;font-size:15px}
+.btn.light{background:#F3E9DD;color:var(--d)}
+.btn.ghost{background:transparent;border:1.5px solid var(--line);color:var(--ink)}
+.btn.full{width:100%}
+.tabs{position:fixed;left:0;right:0;bottom:0;background:rgba(44,27,20,.97);backdrop-filter:blur(10px);display:flex;justify-content:center;padding:8px 6px calc(8px + env(safe-area-inset-bottom));z-index:5}
+.tabs div{display:flex;max-width:560px;width:100%;justify-content:space-around}
+.tab{display:flex;flex-direction:column;align-items:center;gap:3px;color:#A89080;font-size:11px;font-weight:600;min-width:64px;min-height:48px;padding-top:4px}
+.tab svg{width:24px;height:24px}
+.tab.on{color:#F3E9DD}.tab.on svg{color:var(--gold)}
+
+
+.frow{display:flex;justify-content:space-between;align-items:center;padding:9px 0;border-top:1px solid var(--line);font-size:14.5px}
+.fctl{display:flex;align-items:center;gap:10px}.fctl b{font-family:Cardo,serif;font-size:22px;font-weight:400;min-width:28px;text-align:center}
+.fbtn{width:38px;height:38px;border-radius:50%;border:1.5px solid var(--line);background:#fff;font-size:20px;line-height:1;color:var(--ink)}
+.fbtn:active{transform:scale(.9)}
+.road{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:4px 0 16px}
+.road div{background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:10px 6px;text-align:center;font-size:11.5px;line-height:1.25;color:var(--t)}
+.road div b{display:block;font-family:Cardo,serif;font-size:17px;font-weight:400;color:var(--ink);margin-bottom:2px}
+.road div.ok{background:#EFE3D5;border-color:#EFE3D5}.road div.cur{border-color:#2C1B14;background:#2C1B14;color:#E7D9CA}.road div.cur b{color:#F3E9DD}
+.bdgs{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin-top:10px}
+.bdg{aspect-ratio:1;border-radius:50%;display:grid;place-items:center;font-size:22px;background:#EFE3D5;filter:grayscale(1);opacity:.35;transition:all .4s}
+.bdg.on{filter:none;opacity:1;background:#2C1B14;box-shadow:0 0 0 2px #C9A27A inset}
+.bdg.new{animation:bpop .9s cubic-bezier(.3,1.6,.5,1)}
+@keyframes bpop{0%{transform:scale(.2)}100%{transform:scale(1)}}
+#bdgToast{position:fixed;left:50%;top:14px;transform:translate(-50%,-140%);z-index:50;background:#2C1B14;color:#F3E9DD;border-radius:99px;padding:10px 18px 10px 12px;display:flex;gap:10px;align-items:center;box-shadow:0 10px 30px rgba(0,0,0,.25);transition:transform .5s cubic-bezier(.3,1.4,.5,1);font-size:14px;max-width:92vw}
+#bdgToast.on{transform:translate(-50%,0)}
+#bdgToast i{font-style:normal;font-size:26px;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:rgba(201,162,122,.25)}
+#bdgToast small{display:block;font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;color:#C9A27A}
+#intro{position:fixed;inset:0;z-index:45;background:#2C1B14;color:#F3E9DD;display:none;flex-direction:column;justify-content:center;padding:34px 28px;text-align:center}
+#intro.on{display:flex}
+#intro .em{font-size:64px;margin-bottom:14px;animation:bounce .9s cubic-bezier(.3,1.6,.5,1) both}
+#intro h2{font-family:Cardo,serif;font-weight:400;font-size:34px;line-height:1.12;margin:0 0 12px;color:#F3E9DD}
+#intro h2 em{color:#E6C9A6}
+#intro p{font-size:15.5px;line-height:1.55;color:#E7D9CA;margin:0 auto 26px;max-width:330px}
+#intro .dots{display:flex;gap:6px;justify-content:center;margin-bottom:22px}
+#intro .dots i{width:8px;height:8px;border-radius:9px;background:rgba(243,233,221,.25);transition:all .3s}
+#intro .dots i.on{width:24px;background:#C9A27A}
+#intro .btn{background:#F3E9DD;color:#2C1B14;min-width:240px;margin:0 auto}
+#intro .skip{background:none;border:0;color:#A89080;font-size:13px;margin-top:14px;min-height:40px}
+#intro .step{animation:rise .45s both}
+.lvls{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.lchip{display:inline-flex;gap:6px;align-items:center;background:rgba(201,162,122,.18);color:#F3E9DD;border-radius:99px;padding:6px 11px;font-size:12px;font-weight:600;line-height:1}
+.lchip.fire{background:rgba(230,120,60,.22)}
+.lvbar{height:6px;border-radius:9px;background:rgba(243,233,221,.12);margin-top:9px;overflow:hidden}
+.lvbar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#C9A27A,#F3E9DD);border-radius:9px;transition:width 1s cubic-bezier(.2,.8,.2,1)}
+.lvnext{font-size:11.5px;color:#CDB9A6;margin-top:5px}
+.wdots{display:flex;gap:5px;margin:2px 0 12px}
+.wdots i{flex:1;max-width:26px;height:6px;border-radius:9px;background:var(--line)}
+.wdots i.ok{background:var(--gold)}
+.wdots i.cur{background:#2C1B14;animation:dotp 1.3s ease-in-out infinite}
+@keyframes dotp{50%{opacity:.35}}
+.today .btn{position:relative;overflow:hidden}
+.today .btn::after{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.32),transparent);animation:shine 3s ease-in-out infinite}
+@keyframes shine{0%{left:-60%}55%,100%{left:130%}}
+.view.on{animation:viewin .38s cubic-bezier(.2,.8,.2,1)}
+@keyframes viewin{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+#celeb{position:fixed;inset:0;z-index:40;background:rgba(28,17,12,.94);display:grid;place-items:center;padding:30px;text-align:center;color:#F3E9DD;opacity:0;pointer-events:none;transition:opacity .3s}
+#celeb.on{opacity:1;pointer-events:auto}
+#celeb .em{font-size:76px;line-height:1;display:inline-block;animation:bounce 1s cubic-bezier(.3,1.6,.5,1) both}
+#celeb .ey{font-size:11.5px;letter-spacing:.22em;text-transform:uppercase;color:#C9A27A;margin:18px 0 8px}
+#celeb h2{font-family:Cardo,serif;font-weight:400;font-size:38px;line-height:1.1;margin:0 0 10px;color:#F3E9DD}
+#celeb h2 em{color:#E6C9A6}
+#celeb p{font-size:15px;line-height:1.5;color:#E7D9CA;max-width:320px;margin:0 auto 22px}
+#celeb .btn{background:#F3E9DD;color:#2C1B14;min-width:220px}
+#celeb.on .in{animation:rise .5s .1s both}
+@keyframes bounce{0%{transform:scale(0) rotate(-20deg)}100%{transform:scale(1) rotate(0)}}
+@media (prefers-reduced-motion: reduce){.today .btn::after,.wdots i.cur{animation:none}.view.on{animation:none}#celeb .em{animation:none}}
+.ringwrap{display:grid;grid-template-columns:132px 1fr;gap:18px;align-items:center}
+.ring{position:relative;width:132px;height:132px}
+.ring svg{width:132px;height:132px;transform:rotate(-90deg)}
+.ring .n{position:absolute;inset:0;display:grid;place-content:center;text-align:center}
+.ring .n b{font-family:Cardo,serif;font-size:40px;font-weight:400;line-height:1}
+.ring .n span{font-size:11px;letter-spacing:.15em;text-transform:uppercase;color:#CDB9A6}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:14px}
+.day.later{opacity:.6}
+.stat{background:rgba(243,233,221,.08);border-radius:14px;padding:10px 12px}
+.stat b{display:block;font-family:Cardo,serif;font-size:24px;font-weight:400}
+.stat span{font-size:12px;color:#CDB9A6}
+.today h2{font-size:26px}
+.why{font-family:Cardo,serif;font-style:italic;font-size:21px;line-height:1.35}
+.edit{font-size:13px;color:var(--t);text-decoration:underline;text-underline-offset:3px;min-height:44px}
+.field{width:100%;border:1.5px solid var(--line);border-radius:14px;padding:12px 14px;background:#fff}
+.row2{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+
+
+.days{display:grid;gap:10px}
+.day{display:grid;grid-template-columns:54px 1fr 28px;gap:12px;align-items:center;background:var(--b2);border-radius:18px;padding:12px 14px;text-align:left;width:100%;min-height:72px}
+.day .num{width:54px;height:54px;border-radius:50%;display:grid;place-content:center;font-family:Cardo,serif;font-size:22px;background:#E6D8C9}
+.day.done .num{background:var(--leo) center/120px;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.5)}
+.day.cur{outline:2px solid var(--gold)}
+.day small{display:block;font-size:11px;letter-spacing:.15em;text-transform:uppercase;color:var(--t);font-weight:600}
+.day b{font-family:Cardo,serif;font-weight:400;font-size:19px;line-height:1.2}
+.wk{font-family:Cardo,serif;font-size:22px;margin:18px 4px 10px}
+.wk:first-child{margin-top:0}
+
+
+.sheet{position:fixed;inset:0;background:var(--b);z-index:10;overflow-y:auto;display:none;padding-bottom:40px}
+.sheet.on{display:block;animation:in .25s ease}
+.sheet .bar{position:sticky;top:0;background:var(--d);color:#F3E9DD;padding:calc(10px + env(safe-area-inset-top)) 10px 10px;display:flex;align-items:center;gap:6px;z-index:2}
+.sheet .bar button{min-width:44px;min-height:44px;font-size:22px}
+.sheet .in{max-width:560px;margin:0 auto;padding:18px}
+.chk{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-bottom:1px solid var(--line);text-align:left;width:100%}
+.chk:last-child{border-bottom:0}
+.box{flex:none;width:28px;height:28px;border-radius:9px;border:2px solid var(--gold);display:grid;place-content:center;margin-top:1px;transition:.2s}
+.chk.ok .box{background:var(--d);border-color:var(--d)}
+.chk.ok .box::after{content:"";width:12px;height:7px;border:solid #F3E9DD;border-width:0 0 2.5px 2.5px;transform:rotate(-45deg) translate(1px,-1px)}
+.chk.ok .lbl{color:var(--t);text-decoration:line-through;text-decoration-color:rgba(154,118,96,.5)}
+.lbl b{font-weight:600}
+.hook{font-family:Cardo,serif;font-style:italic;font-size:20px;line-height:1.35;position:relative;padding-left:16px;margin:4px 0 10px}.hook::before{content:"";position:absolute;left:0;top:3px;bottom:3px;width:4px;border-radius:2px;background:var(--leo) center/60px}
+.ex{background:#F6EBD9;border-radius:16px;padding:14px 16px;font-size:14.5px}
+.tip{font-size:14.5px;background:#EEDFD7;border-radius:16px;padding:14px 16px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.grid3 label{font-size:11.5px;color:var(--t);font-weight:600}
+.grid3 input{width:100%;margin-top:4px}
+.copy{font-size:13px;font-weight:600;color:var(--t);min-height:40px;padding:0 4px}
+
+
+.chips{display:flex;gap:8px;overflow-x:auto;padding:2px 0 12px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;min-height:40px;padding:0 16px;border-radius:99px;background:#E6D8C9;font-size:13.5px;font-weight:600}
+.chip.on{background:var(--d);color:#F3E9DD}
+.hk{background:var(--b2);border-radius:18px;padding:16px 16px 8px;margin-bottom:10px}
+.hk q{font-family:Cardo,serif;font-size:19px;line-height:1.35;quotes:"« " " »"}
+.hk .act{display:flex;justify-content:space-between;align-items:center;margin-top:4px}
+.hk .note{font-size:12.5px;color:var(--t);margin-top:6px}
+.fav{min-width:44px;min-height:44px;font-size:20px;color:var(--gold)}
+
+
+.acc{background:var(--b2);border-radius:18px;margin-bottom:10px;overflow:hidden}
+.acc summary{list-style:none;display:flex;justify-content:space-between;align-items:center;padding:16px 18px;min-height:56px;font-family:Cardo,serif;font-size:20px;cursor:pointer}
+.acc summary::-webkit-details-marker{display:none}
+.acc summary::after{content:"+";font-family:Montserrat;font-size:22px;color:var(--gold)}
+.acc[open] summary::after{content:"–"}
+.acc .bd{padding:0 18px 16px;font-size:15px}
+.lx{display:grid;gap:8px}.lx div{border-bottom:1px solid var(--line);padding-bottom:8px}.lx b{font-weight:600}
+.link{display:flex;justify-content:space-between;align-items:center;min-height:52px;border-bottom:1px solid var(--line);color:var(--ink);text-decoration:none;font-weight:600}
+.link:last-child{border:0}
+
+
+.tabs .tab{min-width:52px}
+.bhero{position:relative;overflow:hidden}
+.bhero:after{content:"";position:absolute;left:0;right:0;bottom:0;height:5px;background:var(--leo) 0 0/180px auto}
+.sit{display:grid;gap:8px}
+.sit div{background:#fff;border-radius:14px;padding:12px 14px;border:1px solid var(--line)}
+.sit b{display:block;font-size:14px;margin-bottom:2px}
+.sit span{font-size:13.5px;color:var(--t)}
+.pc{background:var(--b2);border-radius:20px;padding:16px 16px 10px;margin-bottom:12px;box-shadow:0 6px 18px rgba(44,27,20,.06)}
+.pc .ph{display:flex;align-items:center;gap:10px;margin-bottom:4px}
+.pc .num{flex:none;width:34px;height:34px;border-radius:50%;background:var(--d);color:#F3E9DD;display:grid;place-content:center;font-family:Cardo,serif;font-size:17px;border:2px solid var(--gold)}
+.pc h3{margin:0;font-size:19px;line-height:1.2}
+.pc .when{font-size:13.5px;color:var(--t);margin:6px 0 10px}
+.pc pre{white-space:pre-wrap;font:13px/1.55 Montserrat,system-ui,sans-serif;color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin:0;max-height:118px;overflow:hidden;position:relative;-webkit-mask-image:linear-gradient(#000 60%,transparent);mask-image:linear-gradient(#000 60%,transparent)}
+.pc.full pre{max-height:none;-webkit-mask-image:none;mask-image:none}
+.pc .pa{display:flex;gap:8px;margin-top:10px}
+.pc .pa .btn{min-height:42px;font-size:14px;padding:0 18px;flex:1}
+.star{display:inline-block;font-size:11px;letter-spacing:.16em;text-transform:uppercase;font-weight:700;color:var(--d);background:var(--leo) center/120px auto;padding:3px 10px;border-radius:99px;margin-left:auto;flex:none}
+.star i{font-style:normal;background:rgba(247,241,234,.9);padding:1px 6px;border-radius:99px}
+
+
+.tool{display:grid;grid-template-columns:46px 1fr 20px;gap:12px;align-items:center;background:var(--b2);border-radius:18px;padding:14px 16px;text-align:left;width:100%;min-height:72px;margin-bottom:10px;box-shadow:0 6px 18px rgba(44,27,20,.06)}
+.tool .ti{width:46px;height:46px;border-radius:50%;display:grid;place-content:center;font-size:21px;background:#E6D8C9}
+.tool b{display:block;font-family:Cardo,serif;font-weight:400;font-size:20px;line-height:1.2}
+.tool small{display:block;font-size:13px;color:var(--t)}
+.tool .ar{color:var(--gold);font-size:22px}
+
+.starcard{border:2px solid var(--gold)}
+.starline{font-family:Cardo,serif;font-size:19px;line-height:1.3;margin:2px 0 4px}
+.pars{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.par{background:#fff;border:1.5px solid var(--line);border-radius:16px;padding:12px;text-align:left;display:flex;flex-direction:column;gap:3px}
+.par span{font-size:24px}.par b{font-size:14px}.par small{font-size:12px;color:var(--t);line-height:1.35}
+.par.on{background:var(--d);color:#F3E9DD;border-color:var(--d)}.par.on small{color:#CDB9A6}
+.goal{padding:10px 0;border-bottom:1px solid var(--line)}
+.gt{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:14.5px}
+.gbar{height:10px;border-radius:9px;background:#E6D8C9;margin-top:8px;overflow:hidden}
+.gbar i{display:block;height:100%;background:var(--leo) center/80px;border-radius:9px;transition:width .7s cubic-bezier(.2,.8,.2,1)}
+#goalCard .chk{border-bottom:1px solid var(--line)}
+.links{display:grid;gap:10px}
+.lk{display:flex;gap:14px;align-items:center;background:var(--b2);border-radius:18px;padding:14px 16px;text-decoration:none;color:inherit;box-shadow:0 8px 24px rgba(44,27,20,.06)}
+.lk i{font-style:normal;font-size:26px;width:44px;height:44px;display:grid;place-items:center;background:#EFE3D5;border-radius:14px;flex:none}
+.lk b{display:block;font-size:15px}.lk small{color:var(--t);font-size:12.5px;line-height:1.35;display:block}
+.gl{display:flex;gap:10px;align-items:flex-start}.gl i{flex:none;width:22px;height:22px;border-radius:7px;border:2px solid var(--gold);display:grid;place-items:center;font-style:normal;font-size:13px;color:#fff;margin-top:1px}.gl.ok i{background:var(--leo) center/60px;border-color:transparent}.gl.ok i::after{content:'✓';text-shadow:0 1px 2px rgba(0,0,0,.6)}
+.rules td{padding:8px 4px;border-bottom:1px solid var(--line);font-size:14px;vertical-align:top}
+#intro .whyex{font-family:Cardo,Georgia,serif;font-style:italic;font-size:14.5px;line-height:1.5;color:#E6C9A6;max-width:330px;margin:0 auto 16px;padding:12px 14px;border-left:2px solid #C9A27A;text-align:left;background:rgba(243,233,221,.06);border-radius:0 12px 12px 0}
+#intro textarea.field{font-size:15.5px;line-height:1.45;resize:none}
+.card.wcard{background:#fff;border:1.5px solid #E6D8C9}
+.wcard .whyq{font-size:21px;line-height:1.35;color:var(--ink);margin:2px 0 10px;padding-left:12px;border-left:3px solid #C9A27A}
+.wcard .whyf{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:13px;color:var(--t)}.wcard .whyf .edit{min-height:36px}.card.wcard{padding-bottom:8px}
+.lock{display:flex;align-items:center;gap:12px}
+.lock>span{font-size:26px}
+.lock>div{flex:1}
+.lock b{display:block;font-size:15px}
+.lock small{display:block;font-size:12.5px;color:var(--t);margin-top:2px}
+</style></head><body>
+<div class="app">
+<header class="top"><div class="hi" id="hello">Coucou 🐆</div><h1 id="ttl">Bienvenue dans ton <em>espace.</em></h1></header>
+<section class="view on" id="v-home">
+  <div class="card today" id="todayCard"></div>
+  <div class="card dark">
+    <div class="ringwrap">
+      <div class="ring"><svg viewBox="0 0 132 132"><circle cx="66" cy="66" r="56" fill="none" stroke="rgba(243,233,221,.12)" stroke-width="12"/><circle id="arc" cx="66" cy="66" r="56" fill="none" stroke="#C9A27A" stroke-width="12" stroke-linecap="round" stroke-dasharray="351.9" stroke-dashoffset="351.9" style="transition:stroke-dashoffset .8s ease"/></svg>
+        <div class="n"><b id="pct">0</b><span>sur 28 jours</span></div></div>
+      <div><div class="eb">Tes 4 semaines</div><div class="serif" style="font-size:22px;line-height:1.25" id="msg"></div></div>
+    </div>
+    <div id="chips" style="display:flex;flex-wrap:wrap;gap:6px;margin-top:14px"></div>
+    <div class="stats">
+      <div class="stat"><b id="sStar">0</b><span>jours validés</span></div>
+      <div class="stat"><b id="sVid">0</b><span>vidéos postées</span></div>
+      <div class="stat"><b id="sConv">0</b><span>conversations</span></div>
+    </div>
+  </div>
+  <div class="card wcard" id="whyCard"></div>
+  <div class="card" id="letterCard" hidden></div>
+  <div class="card" id="callCard"></div>
+  <div class="card" id="remNudge" hidden></div>
+</section>
+<section class="view" id="v-plan"><div class="days" id="dayList"></div>
+  <div class="card" style="margin-top:18px" id="goalCard"></div>
+  <div class="card" id="bdgCard"></div>
+</section>
+<section class="view" id="v-tools">
+  <div class="links">
+    <a class="lk" href="https://ornella-66a934ac.circle.so/c/commence-ici" target="_blank" rel="noopener"><i>🎓</i><span><b>Ma formation Code Liberté</b><small>Tous tes modules, sur Circle</small></span></a>
+    <a class="lk" href="https://chat.whatsapp.com/CPU6LWv0DWX3q1pJTOqB3a?s=cl&amp;p=i&amp;mlu=4&amp;ilr=4&amp;iam=2" target="_blank" rel="noopener"><i>💬</i><span><b>Le Clan Liberté</b><small>Le groupe WhatsApp : tes validations, tes bilans, tes victoires</small></span></a>
+    <a class="lk" href="https://calendly.com/pariselmoesha/appel-coaching" target="_blank" rel="noopener"><i>📞</i><span><b>Réserver mon appel</b><small>30 minutes avec moi, 1 par semaine</small></span></a>
+    <a class="lk" href="https://app.notion.com/p/4154a41c49ae8170b04ff150bf868775" target="_blank" rel="noopener"><i>❓</i><span><b>La FAQ</b><small>Les réponses aux questions qui reviennent tout le temps</small></span></a>
+    <a class="lk" href="https://app.notion.com/p/4154a41c49ae810f9d01dea3c7627b60" target="_blank" rel="noopener"><i>🧰</i><span><b>Ta boîte à outils</b><small>Ton suivi des conversations et tes outils</small></span></a>
+    <a class="lk" href="https://app.notion.com/p/41a4a41c49ae8187afc1ed8081407cff" target="_blank" rel="noopener"><i>🤖</i><span><b>Ton expert marketing perso</b><small>Installe ton projet Claude et tes prompts (facultatif)</small></span></a>
+    <a class="lk" href="https://app.notion.com/p/4154a41c49ae80399aa2f02322d0c64b" target="_blank" rel="noopener"><i>📒</i><span><b>Le guide complet dans Notion</b><small>Tous les détails, semaine par semaine</small></span></a>
+  </div>
+  <div class="card" style="margin-top:14px">
+    <div class="eb">Les règles du Clan</div>
+    <table class="rules" style="width:100%;border-collapse:collapse">
+      <tr><td>🎓</td><td><b>Circle</b> : tes modules de formation</td></tr>
+      <tr><td>💬</td><td><b>WhatsApp</b> : tes validations, tes bilans et tes questions</td></tr>
+      <tr><td>📞</td><td><b>Calendly</b> : ton appel de 30 min chaque semaine</td></tr>
+      <tr><td>❓</td><td><b>La FAQ</b> : à regarder avant de poser ta question</td></tr>
+      <tr><td>🏆</td><td><b>#VICTOIRE</b> : chaque petite victoire se partage</td></tr>
+    </table>
+  </div>
+  <div class="card" id="remCard">
+    <div class="eb">📅 Mes rappels</div>
+    <h3>Un rappel chaque jour, pendant 28 jours</h3>
+    <div class="row2" style="align-items:center"><span style="font-size:14px;color:var(--t)">À</span><input class="field" style="width:auto" type="time" id="hour"><span style="font-size:14px;color:var(--t)">à partir du</span><input class="field" style="width:auto" type="date" id="calStart"></div>
+    <button class="btn full" style="margin-top:12px" id="calBtn">Ajouter mes 28 rappels au calendrier</button>
+    <p style="font-size:12.5px;color:var(--t);margin:8px 2px 0">Chaque rappel te dit ta mission du jour, avec une alerte 15 min avant.</p>
+  </div>
+  <div class="card" id="backupCard">
+    <div class="eb">💾 Sauvegarde ta progression</div>
+    <p style="font-size:14.5px">Tes jours validés, tes compteurs et tes badges restent dans ce téléphone. Avant de changer de téléphone ou de vider ton navigateur, copie ton code de sauvegarde et garde-le dans tes Notes.</p>
+    <button class="btn full" id="bkCopy">Copier mon code de sauvegarde</button>
+    <button class="btn ghost full" style="margin-top:8px" id="bkOpen">Récupérer ma progression</button>
+    <div id="bkBox" hidden style="margin-top:10px"><textarea class="field" id="bkIn" rows="3" placeholder="Colle ici ton code (il commence par EL1:)"></textarea><div class="row2"><button class="btn" id="bkLoad">Récupérer</button></div></div>
+    <p style="font-size:12.5px;color:var(--t);margin:10px 2px 0">Astuce : l'icône sur ton écran d'accueil et Safari ne partagent pas leurs données. Ouvre toujours ton espace depuis la même icône.</p>
+  </div>
+  <div class="card">
+    <div class="eb">Mes réglages</div>
+    <label><div class="eb" style="margin-bottom:4px">Mon prénom</div><input class="field" id="name" placeholder="Ton prénom" autocomplete="given-name"></label>
+    <label style="display:block;margin-top:12px"><div class="eb" style="margin-bottom:4px">Mon parcours</div><select class="field" id="parSel"></select></label>
+    <p style="font-size:13px;color:var(--t);margin:12px 0 0">Ta progression est gardée sur ce téléphone, dans ce navigateur.</p>
+    <button class="copy" id="reset" style="margin-top:6px">Tout recommencer</button>
+  </div>
+  <div class="card" id="installCard">
+    <div class="eb">Garde ton espace sur ton téléphone</div>
+    <h3>Ajoute-le à ton écran d'accueil</h3>
+    <p style="font-size:14px;margin:0"><b>iPhone (Safari) :</b> touche le bouton Partager <span aria-hidden="true">⬆️</span>, puis « Sur l'écran d'accueil ».<br><b>Android (Chrome) :</b> touche les 3 points ⋮, puis « Ajouter à l'écran d'accueil ».</p>
+  </div>
+</section>
+</div>
+<nav class="tabs"><div>
+  <button class="tab on" data-v="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 11l9-7 9 7v9a1 1 0 01-1 1h-5v-6H9v6H4a1 1 0 01-1-1z"/></svg>Aujourd'hui</button>
+  <button class="tab" data-v="plan"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18"/></svg>Mes 4 semaines</button>
+  <button class="tab" data-v="tools"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a1 1 0 011-1h4a1 1 0 011 1v2M3 13h18"/></svg>Mes liens</button>
+</div></nav>
+<div class="sheet" id="sheet"><div class="bar"><button id="back" aria-label="Retour">‹</button><b class="serif" style="font-size:18px;font-weight:400" id="sheetT"></b><span style="flex:1"></span><button id="prevD" aria-label="Jour précédent">←</button><button id="nextD" aria-label="Jour suivant">→</button></div><div class="in" id="sheetB"></div></div>
+<div id="intro" role="dialog" aria-modal="true"></div>
+<div id="celeb" role="dialog" aria-modal="true"><div><div class="em" id="cEm"></div><div class="ey" id="cEy"></div><h2 id="cT"></h2><p id="cP"></p><button class="btn light" id="cBtn">Continuer</button></div></div>
+<script>
+{
+const K='espaceLiberte.v1';
+let S={};try{S=JSON.parse(localStorage.getItem(K)||'{}')}catch(e){S={}}
+S.d=S.d||{};
+const save=()=>{try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}};
+const $=q=>document.querySelector(q);
+const esc=t=>String(t??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function buzz(p){try{navigator.vibrate&&navigator.vibrate(p)}catch(e){}}
+
+const L={circle:'https://ornella-66a934ac.circle.so/c/commence-ici',wa:'https://chat.whatsapp.com/CPU6LWv0DWX3q1pJTOqB3a?s=cl&p=i&mlu=4&ilr=4&iam=2',cal:'https://calendly.com/pariselmoesha/appel-coaching',faq:'https://app.notion.com/p/4154a41c49ae8170b04ff150bf868775',esp:'https://app.notion.com/p/4154a41c49ae80399aa2f02322d0c64b',box:'https://app.notion.com/p/4154a41c49ae810f9d01dea3c7627b60',exp:'https://app.notion.com/p/41a4a41c49ae8187afc1ed8081407cff',w:{1:'https://app.notion.com/p/4154a41c49ae818f8969e35b1941a2a3',2:'https://app.notion.com/p/4154a41c49ae81a5b97cfe6966b8a3e3',3:'https://app.notion.com/p/4154a41c49ae81b19970e4fe9e19e4bd',4:'https://app.notion.com/p/4154a41c49ae81d7a653e92cb2a67e0c'}};
+
+const PAR={aff:['🤝','Affiliation','Toucher une commission en recommandant la formation'],fl:['🙈','Affiliation sans visage','La même chose, sans montrer ton visage'],ugc:['🎬','UGC','Être payée par des marques pour créer des vidéos'],ecom:['📦','E-commerce','Vendre des produits physiques en ligne'],shop:['🛒','TikTok Shop','Vendre des produits directement sur TikTok'],low:['📘','Ton petit produit','Vendre ton savoir en petit produit'],form:['🎓','Ta formation','Vendre ton savoir en formation'],coach:['💬','Ton coaching','Accompagner des personnes en direct'],vin:['👗','Achat-revente Vinted','Acheter des vêtements et les revendre plus cher sur Vinted']};
+const PM={
+3:{vin:"« L'achat revente avec Vinted » : section « Démarrer », de « Introduction » à « Les erreurs à éviter »",aff:'« Affiliation classique »',fl:'« Affiliation classique » + « Vendre en faceless » : de « Oui. Le faceless marche » à « Ta voix »',ugc:'« UGC produits & marques » : de « Présentation » à « Comment se déclarer ? + Les giftings »',ecom:'« Ecom - Cdiscount » : rubriques « Lance ton aventure Marketplace » et « Démarre sur Cdiscount »',shop:'« TikTok Shop » : rubriques « Découvrir TikTok Shop » et « Se familiariser avec la plateforme »',low:'« Création low ticket » : de « Introduction » à « Positionner ton offre comme une évidence »',form:'« Création formation » : rubriques « Comprendre les bases » et « Définir les fondations »',coach:'« Création coaching » : de « Pourquoi créer une offre de coaching ? » à « Structurer ton offre »'},
+7:{vin:"« L'achat revente avec Vinted » : section « Les achats et fournisseurs », de « Quel budget pour commencer » à « Présentation de Fleek et KZ Wholesale »",aff:'« Faire de l\'affiliation », « Ton kit Code Liberté »',fl:'« Faire de l\'affiliation », « Ton kit Code Liberté » + « Vendre en faceless » : « Les erreurs à éviter en faceless »',ugc:'« UGC produits & marques » : « Devis, contrat et facture », « Le matériel », « Les types de contenu à connaître et proposer »',ecom:'« Ecom - Cdiscount » : rubrique « Recherche & Listing Automatique »',shop:'« TikTok Shop » : rubrique « Créer du contenu qui vend »',low:'« Création low ticket » : de « La structure de ton offre » à « Mindset & lancement de ton offre »',form:'« Création formation » : rubriques « Créer la structure » et « Lui donner forme »',coach:'« Création coaching » : de « Ton identité & ton univers de marque » à « Early Adopters »'},
+11:{vin:"« L'achat revente avec Vinted » : « Comment choisir les bons vêtements à acheter ? » et « Comprendre sa rentabilité » + pratique : ton budget de départ et ta liste de vêtements à chercher",aff:'« Build in public » : rubrique « Par où commencer », de « Rejoins le canal ! » à « Comment tu vas documenter ? »',ugc:'« UGC produits & marques » : de « Construire son personal branding » à « Réaliser une vidéo simplement »',ecom:'« Ecom - Cdiscount » : rubrique « Mettre ses produits en ligne »',shop:'« TikTok Shop » : rubriques « Je gère mon activité » et « Ta mise en application » + pratique : choisis ton premier produit et demande ton échantillon',own:'« Systeme IO » : rubrique « Partie 1 · Comprendre »'},
+14:{vin:"« L'achat revente avec Vinted » : section « Les démarches administratives » (relis l'alerte du jour 1 avant de t'inscrire)",aff:'« Build in public » : fin de « Par où commencer » (de « Faceless ou Facecam ? » à « Réussir ses Voix off ») + rubrique « Saison 1 - Le réveil »',ugc:'« Les base du montage sur Capcut », « UGC Faceless » + pratique : filme 3 vidéos tests avec des produits de chez toi et mets-les dans ton portfolio Canva',ecom:'« Ecom - Cdiscount » : rubriques « Tracking colis », « Conformité légale et réglementaire » et « Qualité du support Marketplace »',shop:'Pratique : filme tes 3 premières vidéos produits',own:'« Systeme IO » : rubrique « Partie 2 · Construire la page »'},
+17:{vin:"« L'achat revente avec Vinted » : section « Matériels et organisation » + « Réussir ses photos pour donner envie d'acheter » + pratique : tes 10 premières annonces",aff:'« Build in public » : rubriques « Saison 2 - Les premiers pas » et « Saison 3 - La métamorphose »',ugc:'« Protéger et envoyer son contenu à la marque », « Où trouver des clients », « Message de prospection + Signature de mail » + pratique : contacte 5 marques',ecom:'Pratique : 3 améliorations sur ta boutique ou tes fiches produits',shop:'Pratique : revois « Se lancer dans les lives TikTok Shop » et fais ton premier live',own:'« Systeme IO » : rubriques « Partie 3 · Automatiser les ventes » et « Partie 4 · Mettre en ligne »'},
+20:{vin:"« L'achat revente avec Vinted » : « Utiliser ChatGPT pour ses annonces », « Gérer les offres et les négociations », « Que faire lorsqu'un article ne se vend pas »",aff:'« Build in public » : rubriques « Saison 4 - Les fondations » et « Vidéos bonus »',ugc:'De « Négocier comme une boss et fixer ses prix » à « Gagner du temps et de l\'argent » + pratique : contacte 5 marques de plus',ecom:'Pratique : ta réponse type aux questions des clients',shop:'Pratique : revois « Analyser tes vues » et refais ta vidéo qui a le mieux marché',own:'Pratique : ta page de vente en ligne'},
+23:{vin:"« L'achat revente avec Vinted » : section « Automatisation » (facultatif, seulement si ton budget le permet)",aff:'Pratique : 3 nouvelles conversations en privé',ugc:'Pratique : fixe ton tarif pour une vidéo',ecom:'Pratique : ta boutique prête à recevoir des commandes',shop:'Pratique : ton plan de vidéos pour le mois prochain',own:'Pratique : ta première vidéo qui présente ton offre',form:'« Création formation » : rubriques « Lancer ton offre » et « Le mot de la fin » + pratique : ta première vidéo qui présente ton offre'},
+25:{vin:"« L'achat revente avec Vinted » : « Réinvestir ses ventes pour se développer », « S'organiser et trouver son rythme au quotidien », « Mes derniers conseils après 3 ans sur Vinted »",aff:'Pratique : revois « Faire de l\'affiliation » et note ce que tu appliques déjà',ugc:'Pratique : relance les marques qui n\'ont pas répondu',ecom:'Pratique : tes produits en ligne',shop:'Pratique : 7 vidéos produits postées cette semaine',own:'Pratique : 3 conversations en privé sur ton offre'}};
+function pm(n){const t=PM[n],p=S.par||'aff';if(!t)return '';return t[p]||((p==='low'||p==='form'||p==='coach')?t.own:null)||(p==='fl'?t.aff:'')||t.aff}
+
+const W={1:{n:1,t:'Je démarre',e:'🚀',obj:'Passer de « j\'ai acheté une formation » à « mon compte est prêt et mes premières vidéos sont en ligne ».'},8:{n:2,t:'Je deviens régulière',e:'🔁',obj:'Poster une vidéo par jour, 7 jours d\'affilée, sans t\'épuiser. C\'est la semaine où beaucoup abandonnent : si tu tiens, tu passes devant la plupart des gens.',every:['Je poste 1 vidéo à mon heure fixe','Je réponds à tous les commentaires'],tip:'Le secret pour tenir avec ta vie de maman : filme plusieurs vidéos d\'un coup à un moment fixe (le dimanche, par exemple) et garde toujours 3 à 5 vidéos d\'avance.'},15:{n:3,t:'Je parle à mon audience',e:'💬',obj:'Transformer les personnes qui te regardent en vraies conversations. Les ventes ne se font pas dans les vidéos, elles se font dans les conversations.',every:['Je poste 1 vidéo qui finit par un mot à commenter','Je réponds à chaque commentaire par une question','Je réponds à mes messages privés','Je note chaque conversation dans mon suivi'],tip:'Quand tu écris en premier, ton message peut arriver dans ses « demandes de messages ». Dis-le dans ta vidéo, et réponds aussi à son commentaire : « Je t\'ai écrit en privé 🤍 ».'},22:{n:4,t:'Mes premiers résultats',e:'🏆',obj:'Mettre en pratique tout ce que tu as appris pour aller chercher tes premiers résultats. Compare-toi à toi il y a 4 semaines, jamais aux autres.',every:['Je poste au moins 1 vidéo','Je réponds à mes commentaires et à mes messages','Je partage chaque victoire avec #VICTOIRE']}};
+function wk(n){let w=W[1],k=1;for(const s in W)if(+s<=n){w=W[s];k=+s}return [w,k]}
+
+const D=[null,
+{t:'Je démarre',star:'Je poste ma toute première vidéo et je me présente dans le groupe',m:['« Ton point de départ »','« Mindset à succès »','« Déclarer ton activité »'],val:'Je me présente dans le groupe : mon prénom, ma situation, pourquoi je suis là',call:1,warn:'Avant de déclarer ton activité : si tu touches le RSA, des aides de la CAF ou le chômage, si tu es en congé maternité ou parental, ou si tu es fonctionnaire, renseigne-toi AVANT de créer ta micro-entreprise. Regarder la vidéo aujourd\'hui, oui ; t\'inscrire, seulement quand tu as ta réponse.',vid:'« Aujourd\'hui, je commence mon business. » Pas besoin qu\'elle soit parfaite : c\'est le début de ton histoire.',x:'Tape « Jour 1 » dans ton projet Claude : il t\'écrit un script simple.'},
+{t:'Je choisis mon parcours',star:'Je choisis UN parcours et ma cliente idéale',m:['« Niche & client idéal »'],val:'J\'annonce mon parcours et ma cliente idéale en une phrase',tag:'#MONPARCOURS',pick:1,x:'Prompt 2 bis : Claude t\'aide à décrire ta cliente idéale en une phrase.'},
+{t:'Le module de mon parcours',star:'Je regarde le module de mon parcours',m:['P'],val:'Ce que j\'ai compris, en une phrase'},
+{t:'Mon profil',star:'Mon profil est prêt',m:['« Personal branding »','« Optimise ton profil »'],val:'Une capture de mon profil dans le groupe'},
+{t:'Mes idées de vidéos',star:'J\'écris 3 idées de vidéos',m:['« Contenu irrésistible »'],val:'Mes 3 idées de vidéos dans le groupe',x:'Tape « Jour 5 » : Claude te propose tes 3 idées.'},
+{t:'Ma 1re vraie vidéo',star:'Je poste ma 1re vidéo avec un vrai script',m:['« TikTok impact »'],val:'Ma 1re vidéo avec un vrai script',tag:'#PREMIEREVIDEO',fl:'Parcours sans visage : regarde aussi « Vendre en faceless » : « Créer ta brand faceless » et « Ma brand faceless ».',x:'Prompt 7 pour ton script, puis prompt 14 pour le montage sur CapCut.'},
+{t:'Mon bilan de la semaine 1',star:'Je fais mon bilan',m:['P'],val:'Mon bilan dans le groupe',tag:'#BILAN1',bilan:['Qu\'est-ce que j\'ai réussi cette semaine ?','Qu\'est-ce qui m\'a bloquée ?','Mon objectif pour la semaine prochaine ?'],x:'Prompt 12 pour préparer ton bilan.'},
+{t:'Je m\'organise pour durer',star:'Je poste 1 vidéo à mon heure fixe',m:['« S\'organiser pour durer »'],val:'Mon planning de la semaine : mes heures de travail',call:2},
+{t:'Mes 7 idées de la semaine',star:'Je poste 1 vidéo à mon heure fixe',m:['« Machine à contenu »','« Ton assistant IA »'],val:'Ma liste de 7 idées de vidéos pour la semaine',x:'Prompt 6 : Claude te donne tes 7 idées, rangées dans ton Notion.'},
+{t:'Mes accroches',star:'Je poste 1 vidéo à mon heure fixe',m:['« Copywriting »','« Identité visuelle »'],val:'Ma meilleure accroche de la semaine',x:'Prompt 7, puis « Donne-moi 5 autres accroches, plus courtes et plus percutantes ».'},
+{t:'Le module de mon parcours',star:'Je poste 1 vidéo à mon heure fixe',m:['P'],val:'Ce que j\'ai appris, en une phrase'},
+{t:'Mon réseau',star:'Je poste 1 vidéo à mon heure fixe',m:['« Réseaux sociaux »'],val:'Le réseau sur lequel je me concentre, et pourquoi'},
+{t:'Ma vidéo la plus vue',star:'Je poste 1 vidéo à mon heure fixe',m:['« Ton image avec l\'IA »','« Entrepreneur conscient »'],val:'Ma vidéo la plus vue, et pourquoi elle a marché selon moi',x:'Donne tes chiffres à Claude et demande-lui pourquoi ta vidéo la plus vue a marché.'},
+{t:'Mon bilan de la semaine 2',star:'Je poste 1 vidéo et je fais mon bilan',m:['P'],val:'Mon bilan dans le groupe',tag:'#BILAN2',bilan:['Combien de vidéos j\'ai postées cette semaine ?','Quelle vidéo a le mieux marché, et pourquoi selon moi ?','Qu\'est-ce qui m\'a bloquée ?','Mon objectif pour la semaine 3 ?'],x:'Prompt 12 pour préparer ton bilan.'},
+{t:'J\'engage mon audience',star:'Je poste 1 vidéo qui finit par un mot à commenter',m:['« Engage avec ton audience »'],val:'Une vidéo qui finit par un mot à commenter',call:3},
+{t:'Le vrai problème de ma cliente',star:'Je poste 1 vidéo et je réponds à mes messages',m:['« Psychologie de la vente »'],val:'Le vrai problème de ma cliente, celui qu\'elle n\'ose pas dire',x:'Prompt 5 : colle les commentaires et messages reçus, Claude t\'aide à trouver son vrai problème.'},
+{t:'Le module de mon parcours',star:'Je poste 1 vidéo et je réponds à mes messages',m:['P'],val:'Ce que j\'ai appris ou fait, en une phrase'},
+{t:'Ma 1re conversation',star:'J\'ai ma 1re conversation en privé',m:['« Closing »'],val:'Ma 1re conversation en privé (capture sans le nom)',conv:1,x:'Prompt 10 : colle son message, Claude t\'aide à répondre.'},
+{t:'Mon message type',star:'Je poste 1 vidéo et je réponds à mes messages',m:['« Systèmes de ventes »'],val:'Mon message de réponse type, à faire relire',x:'Prompt 10 pour ton message de réponse type.'},
+{t:'Le module de mon parcours',star:'Je poste 1 vidéo et je réponds à mes messages',m:['P'],val:'Ce que j\'ai appris ou fait, en une phrase'},
+{t:'Mon bilan de la semaine 3',star:'Je poste 1 vidéo et je fais mon bilan',m:['« Les pièges à éviter »'],val:'Mon bilan dans le groupe',tag:'#BILAN3',bilan:['Combien de conversations j\'ai eues en privé ?','Quelle question revient le plus souvent ?','Qu\'est-ce qui m\'a bloquée ?','Mon objectif pour la semaine 4 ?'],x:'Prompt 12 pour préparer ton bilan.'},
+{t:'Prête à encaisser',star:'Mon compte est prêt à recevoir de l\'argent',m:['« Ton système d\'encaissement »'],val:'Mon compte prêt à recevoir mon argent',call:4},
+{t:'Mon parcours en pratique',star:'Je poste 1 vidéo et je réponds à mes messages',m:['P'],val:'Ce que j\'ai fait, en une phrase',x:'Prompt 10, surtout pour les « c\'est trop cher » et « je vais réfléchir ».'},
+{t:'Mon objectif du mois prochain',star:'Je poste 1 vidéo et je réponds à mes messages',m:['« Gestion de budget »'],val:'Mon objectif concret pour le mois prochain (vidéos, conversations)'},
+{t:'Mon parcours en pratique',star:'Je poste 1 vidéo et je réponds à mes messages',m:['P'],val:'Ce que j\'ai fait, en une phrase'},
+{t:'Ma plus belle victoire',star:'Je poste 1 vidéo et je réponds à mes messages',m:['« Vision d\'abondance »'],val:'Ma plus belle victoire du mois',tag:'#VICTOIRE'},
+{t:'Là où j\'ai bloqué',star:'Je poste 1 vidéo et je réponds à mes messages',m:['Je revois le module où j\'ai le plus bloqué'],val:'Ce que j\'ai compris cette fois'},
+{t:'Mon bilan final',star:'Je fais mon bilan final',m:[],val:'Mon bilan final dans le groupe',tag:'#BILANFINAL',bilan:['Où j\'en étais il y a 4 semaines ?','Où j\'en suis aujourd\'hui ? (vidéos postées, conversations, ventes…)','Ma plus grande fierté du mois ?','Ce que je veux atteindre dans les 4 prochaines semaines ?'],fin:1,x:'Prompt 12, puis demande à Claude : « Qu\'est-ce que je fais les 4 prochaines semaines ? »'}];
+
+const dd=n=>S.d[n]||(S.d[n]={m:{},e:{}});
+const done=n=>!!(S.d[n]&&S.d[n].s);
+const nDone=()=>{let k=0;for(let n=1;n<=28;n++)if(done(n))k++;return k};
+const cur=()=>{for(let n=1;n<=28;n++)if(!done(n))return n;return 28};
+function ymd(d){return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()}
+function markAct(){S.act=S.act||[];const t=ymd(new Date());if(!S.act.includes(t)){S.act.push(t);S.act=S.act.slice(-60)}}
+function streak(){const a=new Set(S.act||[]);let n=0;const d=new Date();if(!a.has(ymd(d)))d.setDate(d.getDate()-1);while(a.has(ymd(d))){n++;d.setDate(d.getDate()-1)}return n}
+function hi(){const h=new Date().getHours(),w=h<5||h>=18?'Bonsoir':h<12?'Bonjour':'Coucou';return S.name?w+' '+S.name+' 🐆':w+' 🐆'}
+function toast(t){let e=$('#toast');if(!e){e=document.createElement('div');e.id='toast';e.style.cssText='position:fixed;left:50%;bottom:110px;transform:translateX(-50%);background:#2C1B14;color:#F3E9DD;padding:12px 20px;border-radius:99px;font-size:14px;font-weight:600;z-index:60;transition:opacity .3s';document.body.appendChild(e)}e.textContent=t;e.style.opacity=1;clearTimeout(e._t);e._t=setTimeout(()=>e.style.opacity=0,1700)}
+function confetti(){if(RM)return;const cv=document.createElement('canvas');cv.style.cssText='position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:55';document.body.appendChild(cv);const dpr=Math.min(2,devicePixelRatio||1),Wd=innerWidth,H=innerHeight;cv.width=Wd*dpr;cv.height=H*dpr;const c=cv.getContext('2d');c.scale(dpr,dpr);const C=['#C9A27A','#F3E9DD','#3D271D','#E6D8C9','#9A7660','#D9B48A'];const P=Array.from({length:120},()=>({x:Wd/2+(Math.random()-.5)*90,y:H*.6,vx:(Math.random()-.5)*12,vy:-Math.random()*14-6,r:Math.random()*7+4,c:C[Math.random()*C.length|0],a:Math.random()*6,va:(Math.random()-.5)*.3}));const t0=performance.now();(function f(t){const dt=t-t0;c.clearRect(0,0,Wd,H);P.forEach(p=>{p.vy+=.33;p.vx*=.99;p.x+=p.vx;p.y+=p.vy;p.a+=p.va;c.save();c.translate(p.x,p.y);c.rotate(p.a);c.globalAlpha=Math.max(0,1-dt/2000);c.fillStyle=p.c;c.fillRect(-p.r/2,-p.r/4,p.r,p.r/2);c.restore()});if(dt<2100)requestAnimationFrame(f);else cv.remove()})(t0)}
+function celeb(em,ey,t,p,btn,fn){const c=$('#celeb');$('#cEm').textContent=em;$('#cEy').textContent=ey;$('#cT').innerHTML=t;$('#cP').textContent=p;const b=$('#cBtn');b.textContent=btn||'Continuer';b.onclick=()=>{c.classList.remove('on');if(fn)fn()};c.classList.remove('on');void c.offsetWidth;c.classList.add('on');confetti();buzz([30,50,30])}
+function animNums(){if(RM)return;['#pct','#sVid','#sConv'].forEach(s=>{const e=$(s);if(!e)return;const end=parseInt(e.textContent)||0;if(!end)return;const t0=performance.now();(function f(t){const k=Math.min(1,(t-t0)/800);e.textContent=Math.round(end*(1-Math.pow(1-k,3)));if(k<1)requestAnimationFrame(f)})(t0)})}
+
+const BDG=[['start','🚀','Ton 1er jour',()=>done(1)],['par','🧭','Ton parcours choisi',()=>!!S.par&&done(2)],['vid1','🎬','Ta 1re vraie vidéo',()=>done(6)],['w1','✅','Semaine 1 bouclée',()=>nDone()>=7],['s3','🔥','3 jours d\'affilée',()=>streak()>=3],['v10','📱','10 vidéos postées',()=>(S.vid||0)>=10],['conv1','💬','Ta 1re conversation',()=>(S.conv||0)>=1||done(18)],['w2','🔁','Semaine 2 bouclée',()=>nDone()>=14],['v20','🌟','20 vidéos postées',()=>(S.vid||0)>=20],['c10','🤝','10 conversations',()=>(S.conv||0)>=10],['cash','💳','Prête à encaisser',()=>done(22)],['fin','👑','Tes 4 semaines',()=>done(28)]];
+let bq=[],bBusy=false;
+function bdgToast(){if(bBusy||!bq.length)return;bBusy=true;const b=bq.shift();let e=$('#bdgToast');if(!e){e=document.createElement('div');e.id='bdgToast';document.body.appendChild(e)}e.innerHTML=`<i>${b[1]}</i><span><small>Badge débloqué</small>${esc(b[2])}</span>`;requestAnimationFrame(()=>e.classList.add('on'));buzz([15,30,15]);setTimeout(()=>{e.classList.remove('on');setTimeout(()=>{bBusy=false;bdgToast()},500)},2400)}
+function badges(){S.bdg=S.bdg||{};const fresh=[];BDG.forEach(b=>{if(!S.bdg[b[0]]&&b[3]()){S.bdg[b[0]]=1;fresh.push(b)}});if(fresh.length){save();bq.push(...fresh);bdgToast()}
+ const e=$('#bdgCard');if(!e)return;const k=BDG.filter(b=>S.bdg[b[0]]).length;
+ e.innerHTML=`<div class="eb">Mes badges · ${k}/${BDG.length}</div><div class="bdgs">${BDG.map(b=>`<div class="bdg ${S.bdg[b[0]]?'on':''} ${fresh.includes(b)?'new':''}" aria-label="${esc(b[2])}${S.bdg[b[0]]?'':' (à débloquer)'}">${b[1]}</div>`).join('')}</div><p style="font-size:12.5px;color:var(--t);margin:10px 0 0">${k<BDG.length?'Prochain badge : '+esc(BDG.find(b=>!S.bdg[b[0]])[2]):'Tous tes badges sont débloqués 👑'}</p>`}
+
+function road(){const c=cur(),k=nDone();return '<div class="road">'+Object.keys(W).map(Number).map((s,i)=>{const w=W[s],end=s+6,ok=k===28||[...Array(7)].every((_,j)=>done(s+j)),cu=!ok&&c>=s&&c<=end;return `<div class="${ok?'ok':cu?'cur':''}"><b>${w.e} ${w.n}</b>${esc(w.t)}</div>`}).join('')+'</div>'}
+function wdots(n){const s=wk(n)[1];let h='<div class="wdots">';for(let d=s;d<s+7;d++)h+=`<i class="${done(d)?'ok':d===n?'cur':''}"></i>`;return h+'</div>'}
+
+function home(){
+ $('#hello').textContent=hi();
+ const k=nDone(),c=cur(),[w]=wk(c),X=D[c];
+ $('#pct').textContent=k;$('#arc').style.strokeDashoffset=351.9*(1-k/28);
+ $('#msg').textContent=k===0?'Tes 4 semaines commencent ici.':k<7?'Une mission par jour, c\'est tout.':k<14?'La régularité, ton super-pouvoir.':k<21?'Place aux conversations.':k<28?'Dernière ligne droite.':'4 semaines. Tu l\'as fait.';
+ const st=streak();$('#chips').innerHTML=`<span class="lchip">${w.e} Semaine ${w.n} · ${esc(w.t)}</span>${st>0?`<span class="lchip fire">🔥 ${st} jour${st>1?'s':''} d'affilée</span>`:''}${S.par?`<span class="lchip">${PAR[S.par][0]} ${esc(PAR[S.par][1])}</span>`:''}`;
+ $('#sVid').textContent=S.vid||0;$('#sConv').textContent=S.conv||0;$('#sStar').textContent=k;
+ $('#todayCard').innerHTML=k===28?`<div class="eb">Tes 4 semaines</div><h2>Tu l'as <em>fait.</em></h2><p style="font-size:14.5px">Poste ton bilan final avec #BILANFINAL, et écris SUITE en privé sur WhatsApp si tu veux continuer avec moi.</p><button class="btn full" data-open="28">Revoir mon bilan</button>`:
+  `<div class="eb">Ta mission du jour · Jour ${c}</div><h2>${esc(X.t)}</h2><div class="starline">⭐ ${esc(X.star)}</div><p style="font-size:13px;color:var(--t);margin:8px 0 6px">${k} jour${k>1?'s':''} sur 28 · Semaine ${w.n}</p>${wdots(c)}<button class="btn full" data-open="${c}">Ouvrir le jour ${c}</button>`;
+ const wn=w.n;S.calls=S.calls||{};
+ $('#callCard').innerHTML=`<div class="eb">📞 Ton appel de la semaine ${wn}</div><p style="font-size:14.5px;margin:0 0 12px">${S.calls[wn]?'Réservé ✓ Note tes questions d\'ici là, on en parle ensemble.':'4 appels de 30 minutes avec moi, 1 par semaine. Réserve ton créneau pour cette semaine.'}</p>${S.calls[wn]?'':`<a class="btn full" href="${L.cal}" target="_blank" rel="noopener" style="text-decoration:none">Réserver mon appel</a>`}<button class="chk ${S.calls[wn]?'ok':''}" data-call="${wn}" style="margin-top:6px;border:0"><span class="box"></span><span class="lbl" style="text-decoration:none;color:var(--ink)">J'ai réservé mon appel de la semaine ${wn}</span></button>`;
+ whyHome();letterHome();goals();badges();remNudge();animNums();
+}
+function goals(){const v=S.vid||0,c=S.conv||0,G=[[!!S.par,'J\'ai choisi UN parcours',S.par?PAR[S.par][1]:'Jour 2'],[v>=20,`J'ai posté 20 vidéos`,'',v,20,'vid'],[c>=10,`J'ai eu 10 vraies conversations`,'',c,10,'conv'],[!!S.pitch,'Je sais présenter ce que je propose, sans forcer','','','','pitch']];
+ $('#goalCard').innerHTML=`<div class="eb">🎯 Réussir tes 4 semaines</div>`+G.map(g=>g[5]&&g[4]?`<div class="goal"><div class="gt"><span class="gl ${g[0]?'ok':''}"><i></i>${esc(g[1])}</span><span class="fctl"><button class="fbtn" data-cnt="${g[5]}" data-d="-1" aria-label="moins">−</button><b>${g[3]}</b><button class="fbtn" data-cnt="${g[5]}" data-d="1" aria-label="plus">+</button></span></div><div class="gbar"><i style="width:${Math.min(100,g[3]/g[4]*100)}%"></i></div></div>`:g[5]==='pitch'?`<button class="goal gt" data-pitch="1" style="width:100%;text-align:left"><span class="gl ${g[0]?'ok':''}"><i></i>${esc(g[1])}</span></button>`:`<div class="goal"><div class="gt"><span class="gl ${g[0]?'ok':''}"><i></i>${esc(g[1])}</span><span style="font-size:12.5px;color:var(--t)">${esc(g[2])}</span></div></div>`).join('')+`<p style="font-size:12.5px;color:var(--t);margin:10px 0 0">Des ventes peuvent arriver pendant ces 4 semaines, mais personne ne peut te promettre une date. Si tu coches ces 4 cases, tu as construit tout ce qu'il faut pour qu'elles arrivent.</p>`}
+
+function plan(){let h=road();for(let n=1;n<=28;n++){if(W[n])h+=`<div class="wk">${W[n].e} Semaine ${W[n].n} · ${esc(W[n].t)}</div>`;const d=done(n),c=cur();h+=`<button class="day ${d?'done':''} ${!d&&n===c?'cur':''} ${!d&&n>c?'later':''}" data-open="${n}"><span class="num">${n}</span><span><small>Jour ${n}</small><b>${esc(D[n].t)}</b></span><span style="color:var(--gold);font-size:22px">›</span></button>`}$('#dayList').innerHTML=h}
+
+let open=0;
+function sheet(n){open=n;const X=D[n],x=dd(n),[w,s]=wk(n);$('#sheetT').textContent='Jour '+n;$('#prevD').style.visibility=n>1?'visible':'hidden';$('#nextD').style.visibility=n<28?'visible':'hidden';
+ const ck=(k,l,on)=>`<button class="chk ${on?'ok':''}" data-k="${k}"><span class="box"></span><span class="lbl">${l}</span></button>`;
+ let h=`<div class="eb">Semaine ${w.n} · ${esc(w.t)} · Jour ${n}</div><h2>${esc(X.t)}</h2>`;
+ if(n===s)h+=`<div class="tip" style="margin-bottom:12px">🎯 <b>Ton objectif cette semaine :</b> ${esc(w.obj)}</div>`;
+ h+=`<div class="card starcard"><div class="eb">⭐ Ta mission du jour · la seule obligatoire</div>${ck('s',`<b>${esc(X.star)}</b>`,x.s)}<p style="font-size:12.5px;color:var(--t);margin:6px 0 0">Une journée chargée ? Fais juste ça, et c'est une journée réussie.</p></div>`;
+ if(X.pick){h+=`<div class="card"><div class="eb">🧭 Mon parcours</div><p style="font-size:14px">Choisis UN seul parcours pour commencer. Tu verras les autres après les 4 semaines.</p><div class="pars">${Object.entries(PAR).map(([k,p])=>`<button class="par ${S.par===k?'on':''}" data-par="${k}"><span>${p[0]}</span><b>${esc(p[1])}</b><small>${esc(p[2])}</small></button>`).join('')}</div></div>`}
+ if(X.pick&&S.par==='vin')h+=`<div class="tip" style="margin-bottom:14px;background:#F6EBD9">👗 L'achat-revente demande un petit budget pour ton premier stock. N'achète rien avant d'avoir vu « Quel budget pour commencer » (jour 7). En attendant, commence par revendre ce qui dort déjà chez toi : c'est ton premier argent pour acheter.</div>`;
+ if(w.every)h+=`<div class="card"><div class="eb">🔁 Chaque jour cette semaine</div>${w.every.map((t,i)=>ck('e'+i,esc(t),x.e[i])).join('')}</div>`;
+ if(X.m.length){h+=`<div class="card"><div class="eb">📚 Dans la formation · bonus</div>${X.m.map((t,i)=>ck('m'+i,esc(t==='P'?('Mon parcours : '+(pm(n)||'le module de ton parcours')):t),x.m[i])).join('')}${X.fl&&S.par==='fl'?`<p style="font-size:13px;color:var(--t);margin:8px 0 0">${esc(X.fl)}</p>`:''}<a class="btn ghost full" style="text-decoration:none;margin-top:10px" href="${L.circle}" target="_blank" rel="noopener">🎓 Ouvrir ma formation</a>${X.m.includes('P')&&!S.par?`<p style="font-size:13px;color:var(--t);margin:8px 0 0">Choisis ton parcours au jour 2 pour voir ton module exact.</p>`:''}</div>`}
+ if(X.warn)h+=`<div class="tip" style="margin-bottom:14px;background:#F6EBD9">⚠️ ${esc(X.warn)}</div>`;
+ if(X.vid)h+=`<div class="card"><div class="eb">🎥 Ta vidéo du jour</div><div class="hook">${esc(X.vid)}</div></div>`;
+ h+=`<div class="card"><div class="eb">✅ Ta validation dans le groupe · bonus</div>${ck('v',esc(X.val)+(X.tag?` <b>${X.tag}</b>`:''),x.v)}${X.tag?`<button class="copy" data-copy="${X.tag}">Copier ${X.tag}</button>`:''}<a class="btn ghost full" style="text-decoration:none;margin-top:8px" href="${L.wa}" target="_blank" rel="noopener">Ouvrir le groupe WhatsApp</a></div>`;
+ if(X.bilan){const txt=X.tag+'\n'+X.bilan.map((q,i)=>(i+1)+'. '+q+'\n').join('');h+=`<div class="card dark"><div class="eb">📝 Ton bilan</div>${X.bilan.map((q,i)=>`<p style="font-size:14.5px;margin:0 0 6px">${i+1}. ${esc(q)}</p>`).join('')}<button class="btn light full" style="margin-top:8px" data-copy="${esc(txt)}">Copier les questions</button><p style="font-size:12.5px;color:#CDB9A6;margin:10px 0 0">Colle-les dans le groupe et réponds-y. Je lis tous les bilans, et on en parle pendant ton appel.</p></div>`}
+ if(X.call)h+=`<div class="card"><div class="eb">📞 Ton appel de la semaine ${X.call}</div><a class="btn full" style="text-decoration:none" href="${L.cal}" target="_blank" rel="noopener">Réserver mon appel</a></div>`;
+ if(X.x)h+=`<div class="tip">🤖 <b>Avec ton expert Claude (facultatif) :</b> ${esc(X.x)}</div>`;
+ if(w.tip&&n===s)h+=`<div class="tip" style="margin-top:12px">💡 ${esc(w.tip)}</div>`;
+ if(X.fin)h+=`<div class="card dark" style="margin-top:14px"><div class="eb">🤍 Et maintenant ?</div><p style="font-size:14.5px">Tu gardes tout : la formation, le groupe et la FAQ. Tu as aimé ces 4 semaines ? Envoie-moi en privé un petit message ou une vidéo de 30 secondes : où tu en étais, ce qui a changé pour toi.</p><p style="font-size:14.5px;margin:0">Tu veux continuer avec moi ? Écris <b>SUITE</b> en privé sur WhatsApp : tu seras prévenue en premier quand mon accompagnement ouvrira. Ça ne t'engage à rien.</p></div>`;
+ h+=`<a class="copy" style="display:block;margin-top:14px;text-decoration:underline" href="${L.w[w.n]}" target="_blank" rel="noopener">Voir le guide complet de la semaine ${w.n} dans Notion</a>`;
+ $('#sheetB').innerHTML=h;$('#sheet').classList.add('on');$('#sheet').scrollTop=0}
+
+function show(v){document.querySelectorAll('.view').forEach(e=>e.classList.toggle('on',e.id==='v-'+v));document.querySelectorAll('.tab').forEach(e=>e.classList.toggle('on',e.dataset.v===v));const T={home:'Bienvenue dans ton <em>espace.</em>',plan:'Tes <em>4 semaines.</em>',tools:'Tes <em>outils.</em>'};$('#ttl').innerHTML=T[v];if(v==='home')home();if(v==='plan')plan();if(v==='tools')tools();window.scrollTo(0,0)}
+function tools(){$('#name').value=S.name||'';$('#parSel').innerHTML=`<option value="">Pas encore choisi</option>`+Object.entries(PAR).map(([k,p])=>`<option value="${k}" ${S.par===k?'selected':''}>${p[0]} ${esc(p[1])}</option>`).join('')}
+
+const INTRO=[['🗝️','Bienvenue dans ton <em>espace.</em>','Tu as rejoint Code Liberté avec moi : ici, je te guide jour par jour pendant 4 semaines. Une seule mission obligatoire par jour, 1 heure maximum.'],['🗺️','Tes 4 semaines, <em>dans l\'ordre.</em>','1. Je démarre · 2. Je deviens régulière · 3. Je parle à mon audience · 4. Mes premiers résultats. Avec un appel avec moi chaque semaine. Ta progression est gardée sur ce téléphone, et tu peux la sauvegarder dans « Mes liens ».'],['🐆','Comment tu <em>t\'appelles ?</em>','','name'],['🤎','Pourquoi tu fais <em>tout ça ?</em>','Écris ce que tu ne veux plus vivre, et ce que tu veux pour toi et les tiens. Les jours où tu auras envie de lâcher, tu reliras ça.','why']];
+let iStep=0;
+let whyEd=0;
+const WHY_EX='Le mien, c\'était : ne plus dire non à mes enfants à la caisse. Ne plus pleurer le soir en cherchant des solutions pour gagner de l\'argent. Ne plus avoir honte d\'avoir eu mes enfants dans cette situation. · Moësha';
+function intro(){let e=$('#intro');const I=INTRO[iStep],last=iStep===INTRO.length-1,ty=I[3]||'';
+ const body=ty==='name'?`<input class="field" id="iName" placeholder="Ton prénom" autocomplete="given-name" style="max-width:300px;margin:0 auto 24px;text-align:center" value="${esc(S.name||'')}">`:ty==='why'?`<p>${I[2]}</p><div class="whyex">${esc(WHY_EX)}</div><textarea class="field" id="iWhy" rows="5" placeholder="Moi, je veux…" style="max-width:340px;margin:0 auto 22px;display:block;text-align:left">${esc(S.why||'')}</textarea>`:`<p>${I[2]}</p>`;
+ e.innerHTML=`<div class="step">${ty==='why'?'':`<div class="em">${I[0]}</div>`}<h2>${I[1]}</h2>${body}</div>${whyEd?'':`<div class="dots">${INTRO.map((_,i)=>`<i class="${i===iStep?'on':''}"></i>`).join('')}</div>`}<button class="btn" id="iNext">${ty==='why'?'C\'est mon pourquoi 🐆':'Suivant'}</button><button class="skip" id="iSkip">${whyEd?'Annuler':ty==='why'?'Je l\'écrirai plus tard':'Passer'}</button>`;
+ e.classList.add('on');
+ $('#iNext').onclick=()=>{buzz(8);if(ty==='name'){const v=($('#iName').value||'').trim();if(v)S.name=v;save()}if(ty==='why'){const w=($('#iWhy').value||'').trim();if(w)S.why=w;save()}if(!last){iStep++;intro()}else endIntro()};
+ $('#iSkip').onclick=()=>{if(whyEd){whyEd=0;$('#intro').classList.remove('on');return}if(ty==='name'&&!last){iStep++;intro();return}endIntro()}}
+function ovl(html){let e=$('#intro');if(!e){e=document.createElement('div');e.id='intro';e.setAttribute('role','dialog');e.setAttribute('aria-modal','true');document.body.appendChild(e)}e.innerHTML=html;e.classList.add('on');return e}
+function ovlClose(){const e=$('#intro');if(e)e.classList.remove('on')}
+function frD(t){try{return new Date(t).toLocaleDateString('fr-FR',{day:'numeric',month:'long'})}catch(e){return ''}}
+function letterEdit(){const L=S.letter||{};ovl(`<div class="step"><h2>Ta lettre <em>à toi-même.</em></h2><p>Écris où tu en es aujourd'hui : ta situation, ce qui te fait peur, ce que tu espères. Personne d'autre ne la lira. Tu l'ouvriras au jour 28.</p><textarea class="field" id="iLet" rows="7" placeholder="Chère moi du jour 28…" style="max-width:340px;margin:0 auto 22px;display:block;text-align:left">${esc(L.t||'')}</textarea></div><button class="btn" id="lSave">Je la mets de côté 🔒</button><button class="skip" id="lCancel">Plus tard</button>`);
+ $('#lSave').onclick=()=>{const t=($('#iLet').value||'').trim();if(!t){$('#iLet').focus();return}S.letter={t,d:(S.letter&&S.letter.d)||Date.now()};save();buzz(8);ovlClose();toast('Lettre gardée jusqu\'au jour 28 🔒');home()};$('#lCancel').onclick=ovlClose}
+function letterRead(){const L=S.letter||{};S.letterOpen=1;save();ovl(`<div class="step"><div class="eb" style="color:#CDB9A6">Ta lettre du ${esc(frD(L.d))}</div><h2>Regarde d'où <em>tu viens.</em></h2><div class="whyex" style="font-size:16px;max-height:44vh;overflow:auto">${esc(L.t||'').replace(/\n/g,'<br>')}</div><p>Cette femme-là ne savait pas qu'elle irait jusqu'au bout. Toi, tu l'as fait. 🐆</p></div><button class="btn" id="lOk">Je suis fière de moi</button>`);$('#lOk').onclick=()=>{ovlClose();confetti();home()}}
+function letterHome(){const e=$('#letterCard');if(!e)return;const L=S.letter,fin=nDone()>=28;
+ if(!L){e.hidden=nDone()>=3;e.innerHTML=`<div class="eb">Ta lettre du jour 1</div><h2>Écris à la toi <em>du jour 28.</em></h2><p style="font-size:14.5px">Où tu en es aujourd'hui, ce qui te fait peur, ce que tu espères. Elle restera fermée jusqu'à la fin, et ce jour-là, tu verras le chemin parcouru.</p><button class="btn full" data-letter="w">Écrire ma lettre</button>`;return}
+ e.hidden=!fin;e.innerHTML=fin?`<div class="eb">Ta lettre du ${esc(frD(L.d))}</div><h2>C'est le moment de <em>l'ouvrir.</em></h2><button class="btn full" data-letter="r">${S.letterOpen?'Relire ma lettre':'Ouvrir ma lettre 💌'}</button>`:''}
+document.addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b||!b.dataset.letter)return;buzz(8);b.dataset.letter==='r'?letterRead():letterEdit()});
+function comeback(){const now=Date.now(),last=S.seen||0;S.seen=now;save();if(!S.intro||!last||now-last<3*864e5||nDone()>=28)return;
+ setTimeout(()=>{ovl(`<div class="step"><div class="em">🤎</div><h2>Tu es revenue. <em>C'est ça qui compte.</em></h2><p>Pas besoin de tout rattraper, et pas de culpabilité : tout le monde décroche un jour. Aujourd'hui, fais juste ta mission ⭐ du jour, rien de plus.</p>${S.why?`<div class="eb" style="color:#CDB9A6">Rappelle-toi pourquoi</div><div class="whyex" style="font-size:16px">${esc(S.why).replace(/\n/g,'<br>')}</div>`:''}</div><button class="btn" id="cbGo">Je reprends 🐆</button>`);$('#cbGo').onclick=()=>{buzz(8);ovlClose()}},500)}
+function whyEdit(){whyEd=1;iStep=INTRO.length-1;intro();setTimeout(()=>{const t=$('#iWhy');if(t)t.focus()},300)}
+function whyHome(){const e=$('#whyCard');if(!e)return;e.innerHTML=S.why?`<div class="eb">Mon pourquoi</div><div class="whyq serif">${esc(S.why).replace(/\n/g,'<br>')}</div><div class="whyf"><span>Envie de lâcher ? Relis ça.</span><button class="edit" data-why="1">Modifier</button></div>`:`<div class="eb">Mon pourquoi</div><h2>Pourquoi tu fais <em>tout ça ?</em></h2><p style="font-size:14.5px">Écris-le une fois. Les jours difficiles, tu le reliras pour ne pas lâcher.</p><button class="btn full" data-why="1">Écrire mon pourquoi</button>`}
+function endIntro(){const was=whyEd;whyEd=0;S.intro=1;save();$('#intro').classList.remove('on');if(!was)confetti();else toast('Pourquoi enregistré 🤎');home()}
+
+document.addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b)return;if(b.dataset.why){buzz(8);whyEdit();return}
+ if(b.dataset.v)show(b.dataset.v);
+ if(b.dataset.open!==undefined){buzz(8);sheet(+b.dataset.open)}
+ if(b.dataset.k!==undefined){const x=dd(open),k=b.dataset.k,was=done(open);if(k==='s')x.s=!x.s;else if(k==='v')x.v=!x.v;else if(k[0]==='m')x.m[k.slice(1)]=!x.m[k.slice(1)];else if(k[0]==='e')x.e[k.slice(1)]=!x.e[k.slice(1)];b.classList.toggle('ok');if(b.classList.contains('ok')){buzz(12);markAct()}
+  if(k==='s'&&x.s&&D[open].conv&&!(S.conv>0))S.conv=1;
+  save();badges();if(!was&&done(open)){const n=open,nx=D[n+1],[w,s]=wk(n),endW=n===s+6;
+   if(n===28)celeb('👑','4 semaines',`Tu l'as <em>fait.</em>`,'Poste ton bilan final avec #BILANFINAL. Je suis trop fière de toi.','Je savoure 🤎',()=>{$('#sheet').classList.remove('on');show('home')});
+   else if(endW)celeb(W[n+1].e,`Semaine ${w.n} bouclée`,`Semaine ${w.n+1}, <em>${esc(W[n+1].t.toLowerCase())}.</em>`,'Poste ton bilan dans le groupe, et réserve ton appel de la semaine prochaine.','Je continue',()=>{$('#sheet').classList.remove('on');show('home')});
+   else celeb('🐆',`Jour ${n} validé`,`Bravo, <em>une marche de plus.</em>`,nx?`Demain : « ${nx.t} »`:'','Retour à l\'accueil',()=>{$('#sheet').classList.remove('on');show('home')})}}
+ if(b.dataset.par){S.par=b.dataset.par;save();document.querySelectorAll('.par').forEach(e=>e.classList.toggle('on',e.dataset.par===S.par));buzz(15);toast(PAR[S.par][1]+' · c\'est noté 🐆');if(open&&D[open].pick){const y=$('#sheet').scrollTop;sheet(open);$('#sheet').scrollTop=y}}
+ if(b.dataset.cnt){const k=b.dataset.cnt;S[k]=Math.max(0,(S[k]||0)+(+b.dataset.d));if(+b.dataset.d>0){buzz(10);markAct()}save();home();if(+b.dataset.d>0&&((k==='vid'&&S.vid===20)||(k==='conv'&&S.conv===10)))celeb(k==='vid'?'🌟':'🤝','Objectif atteint',k==='vid'?'20 vidéos <em>postées.</em>':'10 vraies <em>conversations.</em>','C\'est exactement ce qui fait venir les ventes. Bravo.','Je continue')}
+ if(b.dataset.pitch){S.pitch=!S.pitch;save();home()}
+ if(b.dataset.call){const k=b.dataset.call;S.calls=S.calls||{};S.calls[k]=!S.calls[k];save();if(S.calls[k]){buzz(15);toast('Appel noté 📞')}home()}
+ if(b.dataset.copy){try{navigator.clipboard.writeText(b.dataset.copy);toast('Copié ✓')}catch(e){toast('Appuie longtemps sur le texte pour le copier')}}
+});
+$('#back').onclick=()=>{$('#sheet').classList.remove('on');open=0;const v=document.querySelector('.tab.on').dataset.v;show(v)};
+$('#prevD').onclick=()=>{if(open>1)sheet(open-1)};$('#nextD').onclick=()=>{if(open<28)sheet(open+1)};
+$('#name').oninput=e=>{S.name=e.target.value.trim();save();$('#hello').textContent=hi()};
+$('#parSel').onchange=e=>{S.par=e.target.value||undefined;save();toast('Parcours mis à jour')};
+$('#reset').onclick=()=>{if($('#reset').dataset.sure){S={d:{}};save();location.reload()}else{$('#reset').dataset.sure=1;$('#reset').textContent='Appuie encore pour tout effacer'}};
+const pad=n=>String(n).padStart(2,'0');
+function isoD(d){return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())}
+function icsEsc(t){return String(t).replace(/\\/g,'\\\\').replace(/;/g,'\\;').replace(/,/g,'\\,').replace(/\n/g,'\\n')}
+$('#hour').value=S.hour||'21:00';$('#hour').onchange=e=>{S.hour=e.target.value;save()};
+$('#calStart').value=S.start||isoD(new Date());$('#calStart').onchange=e=>{S.start=e.target.value;save()};
+$('#calBtn').onclick=()=>{
+  const st=($('#calStart').value||isoD(new Date())).split('-').map(Number),hr=($('#hour').value||'21:00').split(':').map(Number);
+  const now=new Date(),stamp=now.getUTCFullYear()+pad(now.getUTCMonth()+1)+pad(now.getUTCDate())+'T'+pad(now.getUTCHours())+pad(now.getUTCMinutes())+'00Z';
+  const f=x=>x.getFullYear()+pad(x.getMonth()+1)+pad(x.getDate())+'T'+pad(x.getHours())+pad(x.getMinutes())+'00';
+  const url='https://pariselmoesha.github.io/espace.html';
+  const out=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Espace Liberte//FR','CALSCALE:GREGORIAN','METHOD:PUBLISH'];
+  for(let i=1;i<=28;i++){const d=new Date(st[0],st[1]-1,st[2]+i-1,hr[0]??21,hr[1]||0),e=new Date(d.getTime()+60*60000),X=D[i];
+    out.push('BEGIN:VEVENT','UID:espaceliberte-'+st.join('')+'-'+i+'@espace','DTSTAMP:'+stamp,'DTSTART:'+f(d),'DTEND:'+f(e),
+     'SUMMARY:'+icsEsc('🐆 Jour '+i+' · '+X.t),'DESCRIPTION:'+icsEsc('Ta mission ⭐ : '+X.star+'\n\nOuvre ton espace : '+url),
+     'BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:'+icsEsc('Dans 15 min : ta mission du jour '+i+' 🐆'),'TRIGGER:-PT15M','END:VALARM','END:VEVENT')}
+  out.push('END:VCALENDAR');
+  const ics=out.join('\r\n');
+  getDL().then(async dl=>{
+   if(dl){try{await dl.save({filename:'espace-liberte-rappels.ics',data:ics});S.cal=1;save();remNudge();toast('Ouvre le fichier, puis « Ajouter tout » 📅')}catch(e){toast(e&&e.code==='declined'?'Rappels non ajoutés':'Ouvre ton espace dans ton navigateur')}return}
+   const a=document.createElement('a');a.href='data:text/calendar;charset=utf-8,'+encodeURIComponent(ics);a.download='espace-liberte-rappels.ics';
+   document.body.appendChild(a);a.click();a.remove();S.cal=1;save();remNudge();toast('Choisis « Ajouter tout » dans ton calendrier 📅')})};
+let DLP=null;function getDL(){if(!(window.claude&&window.claude.use))return Promise.resolve(null);if(!DLP)DLP=Promise.race([window.claude.use('downloads'),new Promise(r=>setTimeout(()=>r(null),4000))]).catch(()=>null);return DLP}
+function remNudge(){const e=$('#remNudge');if(!e)return;e.hidden=!!S.cal||nDone()>=21;e.innerHTML='<div class="eb">📅 Tes rappels</div><p style="font-size:14.5px;margin:0 0 12px">Un petit rappel chaque jour à ton heure, et tu ne décroches plus.</p><button class="btn ghost full" data-v="tools">Ajouter mes rappels</button>'}
+
+$('#bkCopy').onclick=async()=>{const code='EL1:'+btoa(unescape(encodeURIComponent(JSON.stringify(S))));
+  try{await navigator.clipboard.writeText(code);toast('Code copié ✓ Colle-le dans tes Notes')}
+  catch(e){$('#bkBox').hidden=false;$('#bkIn').value=code;$('#bkIn').select();toast('Copie le code affiché')}};
+$('#bkOpen').onclick=()=>{$('#bkBox').hidden=false;$('#bkIn').value='';$('#bkIn').focus()};
+$('#bkLoad').onclick=()=>{const v=$('#bkIn').value.trim();
+  try{if(!v.startsWith('EL1:'))throw 0;const o=JSON.parse(decodeURIComponent(escape(atob(v.slice(4)))));if(!o||typeof o!=='object'||!o.d)throw 0;
+   S=o;S.d=S.d||{};S.intro=1;save();$('#bkBox').hidden=true;show('home');toast('Progression récupérée 🐆')}
+  catch(e){toast('Code non reconnu, vérifie qu\'il est complet')}};
+
+home();
+if(!S.intro)setTimeout(intro,350);else comeback();
+}
+
+</script><script>try{if(!/github\.io$/.test(location.hostname)&&!/^(localhost|127\.)/.test(location.hostname)){const b=document.createElement('a');b.href='https://pariselmoesha.github.io/espace.html';b.target='_blank';b.rel='noopener';b.style.cssText='position:fixed;left:12px;right:12px;top:12px;z-index:200;background:#C9A27A;color:#2C1B14;border-radius:16px;padding:14px 16px;font:600 14.5px Montserrat,sans-serif;text-decoration:none;box-shadow:0 8px 24px rgba(0,0,0,.3);text-align:center';b.textContent='🐆 Ton espace a déménagé : touche ici pour ouvrir la nouvelle adresse (elle garde ta progression)';document.body.appendChild(b)}}catch(e){}</script></body></html>
